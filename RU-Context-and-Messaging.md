@@ -39,7 +39,7 @@ if err != nil {
 return ctx.EditByRef(ref, "Готово", nil)
 ```
 
-`Edit`, `EditText` и `EditByRef` переходят к обычной отправке, если edit недоступен или завершился ошибкой. Проверить возможность можно через `ctx.CanEdit()`.
+`Edit`, `EditText` и `EditByRef` переходят к обычной отправке только когда edit явно недоступен. Операционные ошибки adapter — rate limit, auth или network failure — возвращаются без отправки дубликата. Недоступность обозначается через `platform.ErrEditUnavailable`; общую поддержку можно проверить через `ctx.CanEdit()`.
 
 ## Личное сообщение
 

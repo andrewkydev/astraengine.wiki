@@ -33,4 +33,6 @@ app.PluginMigrations(migrationStore)
 
 With the standard Store, you can call `AutoPluginSettingsFromStorage()` and `AutoPluginMigrationsFromStorage()`.
 
+Migration `Up` and `Down` callbacks must be idempotent. The PostgreSQL-backed session migration store coordinates concurrent application instances with an advisory lock, but a process can still stop after `Up` succeeds and before its applied marker is committed.
+
 Plugins do not have dependency graphs, version negotiation, or dynamic loading. The built-in `auth`, `roles`, and `broadcast` plugins are integration baselines, not production-ready modules.

@@ -46,7 +46,7 @@ app.Callback("menu.profile", func(ctx *botctx.Context) error {
 })
 ```
 
-Exact routes and globs such as `menu.*` are supported. Avoid overlapping glob patterns: when several patterns match, their order is undefined.
+Exact routes and globs such as `menu.*` are supported. Exact routes always win; overlapping glob patterns are checked in registration order. Re-registering the same pattern replaces its handler without changing its position.
 
 ## Middleware and groups
 

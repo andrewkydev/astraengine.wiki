@@ -33,4 +33,6 @@ app.PluginMigrations(migrationStore)
 
 При стандартном Store можно вызвать `AutoPluginSettingsFromStorage()` и `AutoPluginMigrationsFromStorage()`.
 
+Callbacks миграций `Up` и `Down` должны быть идемпотентными. PostgreSQL-backed session migration store координирует параллельные экземпляры приложения через advisory lock, но процесс всё ещё может остановиться после успешного `Up` и до фиксации applied marker.
+
 Plugins не имеют dependency graph, version negotiation или dynamic loading. Встроенные `auth`, `roles` и `broadcast` — integration baselines, не готовые продуктовые модули.

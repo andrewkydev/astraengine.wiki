@@ -50,5 +50,7 @@ app.Command("feedback", func(ctx *botctx.Context) error {
 - `fsm.Exit` deletes the FSM session.
 - State keys include the platform, chat, and user.
 - Session values must be serializable with `encoding/json`.
+- Repository and JSON decoding failures stop the handler; they are never treated as an empty session.
+- Same-key updates are serialized within one process. Multiple replicas require store-level concurrency control.
 
 `core/fsm` is a lower-level compatibility API with `ctx.State`, `SetState`, and `ClearState`. Do not mix both APIs in the same flow.

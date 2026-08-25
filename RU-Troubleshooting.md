@@ -26,7 +26,7 @@ English: [[EN-Troubleshooting]]
 
 ## Edit отправил новое сообщение
 
-Это portable fallback. `Edit*` вызывает `Send`, если adapter не может выполнить edit. Используйте `ctx.CanEdit()` или native adapter API, если важна точная ошибка.
+Это portable fallback только когда adapter возвращает `platform.ErrEditUnavailable`. Операционные ошибки edit возвращаются вызывающему коду и не запускают `Send`. Для platform-specific поведения используйте `ctx.CanEdit()` или native adapter API.
 
 ## Private message не отправлен
 

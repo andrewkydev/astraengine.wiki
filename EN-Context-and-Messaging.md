@@ -39,7 +39,7 @@ if err != nil {
 return ctx.EditByRef(ref, "Done", nil)
 ```
 
-`Edit`, `EditText`, and `EditByRef` fall back to a normal send when editing is unavailable or fails. Use `ctx.CanEdit()` to check support.
+`Edit`, `EditText`, and `EditByRef` fall back to a normal send only when editing is explicitly unavailable. Operational adapter errors such as rate limits, authentication, or network failures are returned without sending a duplicate message. Adapters report the unavailable case with `platform.ErrEditUnavailable`; use `ctx.CanEdit()` to check general support.
 
 ## Private messages
 

@@ -50,5 +50,7 @@ app.Command("feedback", func(ctx *botctx.Context) error {
 - `fsm.Exit` удаляет FSM session.
 - Ключ state включает platform, chat и user.
 - Значения session должны сериализоваться через `encoding/json`.
+- Ошибки repository и JSON decoding останавливают handler и не превращаются в пустую session.
+- Обновления одного ключа сериализуются внутри процесса. Для нескольких replicas нужен store-level concurrency control.
 
 `core/fsm` — более низкоуровневый compatibility API с `ctx.State`, `SetState` и `ClearState`. Не смешивайте оба API в одном flow.

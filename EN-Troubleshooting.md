@@ -26,7 +26,7 @@ Call `ctx.AnswerCallback(...)`. Create callback routes with `payload.New(...)`.
 
 ## Edit sent a new message
 
-This is the portable fallback. `Edit*` calls `Send` if the adapter cannot edit the message. Use `ctx.CanEdit()` or a native adapter API when you need the exact error.
+This is the portable fallback only when the adapter reports `platform.ErrEditUnavailable`. Operational edit errors are returned and do not trigger `Send`. Use `ctx.CanEdit()` or a native adapter API when you need platform-specific behavior.
 
 ## A private message was not sent
 

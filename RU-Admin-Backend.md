@@ -9,8 +9,9 @@ Admin — optional management backend, не обязательная часть 
 ## Minimal loopback setup
 
 ```go
-server := admin.NewWithDependencies(api.Dependencies{
+server := api.NewWithDependencies(api.Dependencies{
 	App: app, Store: store, Plugins: app.Plugins(), Logs: stream, Logger: logger,
+	Auth: verifier, Authorization: policy,
 })
 if err := server.RegisterPluginModules(app.Plugins()); err != nil {
 	log.Fatal(err)
@@ -23,8 +24,8 @@ log.Fatal(server.Listen("127.0.0.1:8080"))
 
 ## Правила безопасности
 
-- Без Auth запросы получают implicit `system/owner`; это не безопасный public mode.
-- `Listen` без auth разрешает только explicit loopback host.
+- Без `Auth` protected-запросы fail closed с `401 Unauthorized`.
+- Для локальной разработки без аутентификации используйте `api.NewInsecureDevelopmentServer()` или явно задайте `InsecureDevelopment`. Его `Listen` разрешает только explicit loopback host.
 - `NewHTTPServer`/`ServeHTTP` сами не проверяют bind address — обеспечьте auth или внешний network boundary.
 - Static verifier подходит только для dev/compatibility.
 - Web grants, session tokens и Control tickets нельзя помещать в URL или логи.

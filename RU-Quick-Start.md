@@ -12,7 +12,7 @@ English: [[EN-Quick-Start]]
 mkdir hello-astra
 cd hello-astra
 go mod init hello-astra
-go get github.com/andrewkydev/astraengine/v2@v2.0.0
+go get github.com/andrewkydev/astraengine/v2@latest
 ```
 
 Создайте `main.go`:

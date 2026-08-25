@@ -1,16 +1,21 @@
 # Quick Start
 
+English: [[EN-Quick-Start]]
+
 ## Требования
 
 - Go версии из `go.mod`;
-- токен хотя бы одной платформы;
+- токен Telegram, VK или Discord;
 - для VK — положительный ID сообщества.
 
-```bash
+```powershell
+mkdir hello-astra
+cd hello-astra
+go mod init hello-astra
 go get github.com/andrewkydev/astraengine/v2@v2.0.0
 ```
 
-## Минимальный Telegram-бот
+Создайте `main.go`:
 
 ```go
 package main
@@ -30,7 +35,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	app := astraengine.New("example")
+	app := astraengine.New("hello-astra")
 	app.Platform(telegram.New(telegram.Config{Token: os.Getenv("TELEGRAM_TOKEN")}))
 	app.Command("start", func(ctx *botctx.Context) error {
 		return ctx.SendText("Hello from AstraEngine")
@@ -42,6 +47,13 @@ func main() {
 }
 ```
 
-Токены храните только в environment или локальном `.env`. Для PostgreSQL подключите `storage/postgres`; для тестов достаточно `storage/memory`.
+Запустите:
 
-Дальше: [[Core Concepts]] и [[Platform Adapters]].
+```powershell
+$env:TELEGRAM_TOKEN = "your-token"
+go run .
+```
+
+Напишите боту `/start`. `App.Start` работает до отмены context и завершает runtime корректно по Ctrl+C.
+
+Токены нельзя хранить в Git. Следующие шаги: [[Routing и Middleware|RU-Routing-and-Middleware]], [[Конфигурация|RU-Configuration]], [[Адаптеры платформ|RU-Platform-Adapters]].

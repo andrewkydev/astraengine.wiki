@@ -1,19 +1,25 @@
 # AstraEngine Wiki
 
-AstraEngine — Go-фреймворк для мультиплатформенных ботов и community automation. Общая бизнес-логика работает поверх нормализованных событий и контекста, а Telegram, VK и Discord SDK изолированы внутри adapters.
+AstraEngine is a Go framework for multi-platform bots and community automation.
 
-## Навигация
+## Choose your language / Выберите язык
 
-- [[Quick Start]] — первый рабочий бот.
-- [[Core Concepts]] — runtime, routing, context и state.
-- [[Platform Adapters]] — Telegram, VK и Discord.
-- [[Plugins]] — lifecycle, migrations и settings.
-- [[Admin Backend]] — optional management backend.
+### Русский
 
-## Текущий статус
+- [[RU — Быстрый старт|RU-Quick-Start]]
+- [[RU — Основные концепции|RU-Core-Concepts]]
+- [[RU — Устранение проблем|RU-Troubleshooting]]
 
-Готовы основной runtime, routing/middleware, portable messaging, memory/PostgreSQL storage, plugin lifecycle и расширенный Admin backend. Главные оставшиеся проверки — live smoke всех adapters и Discord management API.
+### English
 
-Исходный код: https://github.com/andrewkydev/astraengine
+- [[EN — Quick Start|EN-Quick-Start]]
+- [[EN — Core Concepts|EN-Core-Concepts]]
+- [[EN — Troubleshooting|EN-Troubleshooting]]
 
-Лицензия: GPLv3.
+## Project status
+
+The core runtime, routing, middleware, portable messaging, memory/PostgreSQL storage, plugin lifecycle and optional Admin backend are implemented. The main remaining acceptance work is live adapter smoke testing and Discord management APIs.
+
+- Source: https://github.com/andrewkydev/astraengine
+- Go module: `github.com/andrewkydev/astraengine/v2`
+- License: GPLv3

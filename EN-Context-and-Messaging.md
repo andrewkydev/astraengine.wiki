@@ -54,3 +54,5 @@ return ctx.SendPrivate(platform.OutgoingMessage{Text: "For your eyes only"})
 `ctx.AnswerCallback(text)` dismisses the callback loading state. `ctx.Input()` returns message text; for callbacks it returns the action, route, or raw payload. This is useful in scenes.
 
 For SDK-specific functionality, use `telegram.From(ctx)`, `vk.From(ctx)`, or `discord.From(ctx)`.
+
+For ready-made callback navigation, see [[Pagination|EN-Pagination]].

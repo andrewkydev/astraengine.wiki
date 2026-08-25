@@ -54,3 +54,5 @@ return ctx.SendPrivate(platform.OutgoingMessage{Text: "Только для ва�
 `ctx.AnswerCallback(text)` завершает loading callback. `ctx.Input()` возвращает текст сообщения, а для callback — action, route или raw payload; это удобно в scenes.
 
 Для SDK-specific функции используйте `telegram.From(ctx)`, `vk.From(ctx)` или `discord.From(ctx)`.
+
+Готовая callback-навигация описана в [[Pagination|RU-Pagination]].

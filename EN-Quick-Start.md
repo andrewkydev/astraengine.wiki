@@ -4,7 +4,7 @@
 
 ## Requirements
 
-- the Go version specified in `go.mod`;
+- Go 1.26.4 or newer for AstraEngine v2.0.3;
 - a Telegram, VK, or Discord token;
 - for VK, a positive community ID.
 
@@ -56,4 +56,4 @@ go run .
 
 Send `/start` to the bot. `App.Start` runs until the context is canceled and shuts the runtime down cleanly when you press Ctrl+C.
 
-Never store tokens in Git. Next steps: [[EN-Routing-and-Middleware]], [[EN-Configuration]], [[EN-Platform-Adapters]].
+Never store tokens in Git. Next steps: [[EN-Routing-and-Middleware]], [[EN-Localization]], [[EN-Configuration]], [[EN-Platform-Adapters]].

@@ -57,3 +57,13 @@ private.Command("profile", profile)
 ```
 
 Первый global middleware является внешним. Group middleware добавляется после global chain. Повторная регистрация одной команды заменяет предыдущий handler.
+
+Для сохраняемой локализации задайте явный порядок middleware:
+
+```go
+app.Use(state.SessionMiddleware(store.Sessions(), 24*time.Hour))
+app.Use(i18n.Middleware(bundle))
+app.Use(fsm.Middleware())
+```
+
+Тогда localization сначала увидит locale из session, затем locale платформы и default bundle. См. [[Локализация|RU-Localization]].

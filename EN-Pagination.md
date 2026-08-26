@@ -48,6 +48,18 @@ The same Pager uses the shared `ctx.Edit` path:
 
 Adapter tests cover the `namespace/page/owner` payload round trip on all three platforms. This proves synthetic mapping, while real-client behavior still requires live smoke testing.
 
+## Localization
+
+The renderer receives the current `Context`, so page text can use the same request locale:
+
+```go
+pager := navigation.NewPager("inventory", 5, func(ctx *botctx.Context, page int) (string, error) {
+	return ctx.T("inventory.page", i18n.Args{"page": page})
+})
+```
+
+Build localized custom button labels with `keyboard.Builder`. See [[Localization|EN-Localization]].
+
 ## Legacy stateless API
 
 `Pager{...}.Keyboard()`, `Clamp()`, and `ParsePage(...)` remain compatible for manual flows. Prefer `Open + Handle` when the pager owns its callback lifecycle.

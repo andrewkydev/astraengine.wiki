@@ -15,7 +15,9 @@ func handler(ctx *botctx.Context) error {
 }
 ```
 
-Useful fields: `ID`, `Platform`, `ChatID`, `UserID`, `Username`, `Type`, `Text`, `Command`, `Payload`, `Attachments`, `MessageRef`, `Data`, `Raw`.
+Useful fields: `ID`, `Platform`, `ChatID`, `UserID`, `Username`, `Locale`, `Type`, `Text`, `Command`, `Payload`, `Attachments`, `MessageRef`, `Data`, `Raw`.
+
+With localization middleware attached, `ctx.Locale()` returns the selected request locale and `ctx.T(key, args)` renders a catalog message. See [[Localization|EN-Localization]].
 
 ## Sending messages
 

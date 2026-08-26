@@ -53,4 +53,6 @@ app.Command("feedback", func(ctx *botctx.Context) error {
 - Repository and JSON decoding failures stop the handler; they are never treated as an empty session.
 - Same-key updates are serialized within one process. Multiple replicas require store-level concurrency control.
 
+Place `i18n.Middleware` between session and FSM middleware. Scene handlers then use `ctx.T` like ordinary handlers, while `i18n.SetLocale` stores a language choice in the same attached session. See [[Localization|EN-Localization]].
+
 `core/fsm` is a lower-level compatibility API with `ctx.State`, `SetState`, and `ClearState`. Do not mix both APIs in the same flow.

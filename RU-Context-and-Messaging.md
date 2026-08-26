@@ -15,7 +15,9 @@ func handler(ctx *botctx.Context) error {
 }
 ```
 
-Полезные поля: `ID`, `Platform`, `ChatID`, `UserID`, `Username`, `Type`, `Text`, `Command`, `Payload`, `Attachments`, `MessageRef`, `Data`, `Raw`.
+Полезные поля: `ID`, `Platform`, `ChatID`, `UserID`, `Username`, `Locale`, `Type`, `Text`, `Command`, `Payload`, `Attachments`, `MessageRef`, `Data`, `Raw`.
+
+После подключения localization middleware `ctx.Locale()` возвращает выбранную locale request, а `ctx.T(key, args)` рендерит сообщение из каталога. См. [[Локализация|RU-Localization]].
 
 ## Отправка
 

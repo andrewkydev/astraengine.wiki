@@ -4,7 +4,7 @@ English: [[EN-Quick-Start]]
 
 ## Требования
 
-- Go версии из `go.mod`;
+- Go 1.26.4 или новее для AstraEngine v2.0.3;
 - токен Telegram, VK или Discord;
 - для VK — положительный ID сообщества.
 
@@ -56,4 +56,4 @@ go run .
 
 Напишите боту `/start`. `App.Start` работает до отмены context и завершает runtime корректно по Ctrl+C.
 
-Токены нельзя хранить в Git. Следующие шаги: [[Routing и Middleware|RU-Routing-and-Middleware]], [[Конфигурация|RU-Configuration]], [[Адаптеры платформ|RU-Platform-Adapters]].
+Токены нельзя хранить в Git. Следующие шаги: [[Routing и Middleware|RU-Routing-and-Middleware]], [[Локализация|RU-Localization]], [[Конфигурация|RU-Configuration]], [[Адаптеры платформ|RU-Platform-Adapters]].

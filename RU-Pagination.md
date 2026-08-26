@@ -48,6 +48,18 @@ pager.ShowEdges = true
 
 Payload round-trip `namespace/page/owner` покрыт adapter-тестами для всех трёх платформ. Это synthetic гарантия mapping; поведение настоящего клиента всё равно проверяется live smoke.
 
+## Локализация
+
+Renderer получает текущий `Context`, поэтому текст страницы использует ту же locale request:
+
+```go
+pager := navigation.NewPager("inventory", 5, func(ctx *botctx.Context, page int) (string, error) {
+	return ctx.T("inventory.page", i18n.Args{"page": page})
+})
+```
+
+Локализованные подписи собственных кнопок собирайте через `keyboard.Builder`. См. [[Локализация|RU-Localization]].
+
 ## Старый stateless API
 
 Для ручного flow остаются совместимыми `Pager{...}.Keyboard()`, `Clamp()` и `ParsePage(...)`. Новый `Open + Handle` предпочтительнее, когда pager сам владеет callback lifecycle.

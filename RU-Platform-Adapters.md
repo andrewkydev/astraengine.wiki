@@ -30,4 +30,6 @@ Discord уже поддерживает slash commands, subcommands, defer/respo
 
 Adapters автоматически получают только event types, нужные зарегистрированным routes. Native client доступен через typed `From(ctx)` только после запуска adapter.
 
+Для локализации Telegram messages и callbacks передают язык отправителя, а Discord commands и component interactions — locale interaction. В VK events и обычных Discord messages `Event.Locale` остаётся пустым, поэтому используется сохранённый выбор или default bundle. См. [[Локализация|RU-Localization]].
+
 > Capability flag `Webhooks` существует, но публичного webhook startup path пока нет. Документированный runtime использует polling для Telegram/VK и Gateway для Discord.

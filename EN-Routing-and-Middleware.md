@@ -57,3 +57,13 @@ private.Command("profile", profile)
 ```
 
 The first global middleware is the outermost one. Group middleware is appended after the global chain. Registering the same command again replaces its previous handler.
+
+For persisted localization, order the middleware explicitly:
+
+```go
+app.Use(state.SessionMiddleware(store.Sessions(), 24*time.Hour))
+app.Use(i18n.Middleware(bundle))
+app.Use(fsm.Middleware())
+```
+
+This lets localization resolve saved session locale before the platform locale and bundle default. See [[Localization|EN-Localization]].
